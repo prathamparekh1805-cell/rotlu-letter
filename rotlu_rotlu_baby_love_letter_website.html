@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rotlu ❤️ Rotlu Baby — A Love Letter</title>
+  <style>
+    :root{
+      --bg:#fff0f6; --card:#fff; --accent:#ff6fa3; --muted:#7a5566;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: 'Segoe UI', Roboto, system-ui, -apple-system;}
+    body{background: radial-gradient(circle at 10% 10%, #fff6f9, var(--bg)); display:flex; align-items:center; justify-content:center; padding:24px; overflow:hidden;}
+    .wrap{width:980px; max-width:96vw; z-index:2; position:relative;}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card)); border-radius:18px; box-shadow:0 12px 40px rgba(170,90,130,0.12); overflow:hidden; display:flex; gap:0; position:relative; z-index:2;}
+    .left{flex:1; padding:36px 30px; min-width:320px}
+    .right{width:360px; background:linear-gradient(180deg, rgba(255,230,239,0.9), rgba(255,245,248,0.9)); padding:28px; display:flex; flex-direction:column; align-items:center; justify-content:center}
+    h1{font-size:28px;margin:0 0 8px;color:var(--accent);letter-spacing:0.6px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+
+    .letter{background:var(--glass); border-radius:12px; padding:20px; min-height:220px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); font-size:18px; color:#4a2b3a; line-height:1.6; position:relative}
+    .type-text{white-space:pre-wrap; font-family: 'Georgia', serif; font-size:18px}
+
+    .controls{display:flex; gap:8px; margin-top:16px}
+    .btn{background:var(--accent); color:#fff; border:none; padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:600}
+    .btn.ghost{background:transparent; color:var(--accent); border:2px solid rgba(255,111,163,0.12)}
+
+    .footer{font-size:13px;color:var(--muted); margin-top:18px}
+
+    .hearts{pointer-events:none; position:fixed; inset:0; z-index:1; overflow:hidden}
+    .heart{position:absolute; width:26px; height:26px; transform:translate(-50%,-50%) rotate(20deg); opacity:0.9}
+
+    .cursor{display:inline-block;width:10px;height:20px;background:var(--accent);margin-left:3px;vertical-align:middle; animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    @media (max-width:860px){
+      .card{flex-direction:column}
+      .right{width:100%}
+    }
+
+    .paper{border-radius:10px; transform-origin:center; animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    .confetti{position:absolute; inset:0; pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="left">
+        <h1>For Rotlu Baby</h1>
+        <p class="lead">a little love letter, written just for you. press <strong>Open Letter</strong> and watch the words appear — i hope it makes you smile.</p>
+
+        <div class="letter paper" id="letter">
+          <div class="type-text" id="typed"></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="openBtn">Open Letter</button>
+          <button class="btn ghost" id="replayBtn">Replay</button>
+        </div>
+
+        <div class="footer">Made with ♥ by <strong>Rotlu</strong></div>
+      </div>
+
+      <div class="right">
+        <div style="text-align:center">
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M12 21s-7.5-4.35-9.6-7.2C-0.4 9.6 4 5 7.2 6.6 9.3 7.6 11 10 12 11.6c1-1.6 2.7-4 4.8-5.0C20 5 24.4 9.6 21.6 13.8 19.5 16.85 12 21 12 21z" fill="#ff9cc9" opacity="0.95"></path>
+          </svg>
+        </div>
+
+        <div style="margin-top:18px;text-align:center">
+          <h3 style="margin:0;color:#7b3650">My Dearest</h3>
+          <p style="margin:6px 0 0;color:var(--muted)">Your name is written on my heart 💖</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confetti" class="confetti"></div>
+
+  <audio id="bgAudio" loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/15/audio_2f0d8e6b43.mp3?filename=soft-piano-love-145376.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const bgAudio = document.getElementById('bgAudio');
+    bgAudio.volume = 0;
+    const fadeDuration = 4000;
+    const step = 0.02;
+    let currentVolume = 0;
+
+    const fadeIn = setInterval(() => {
+      if (currentVolume < 0.2) {
+        currentVolume += step;
+        bgAudio.volume = currentVolume;
+      } else {
+        clearInterval(fadeIn);
+      }
+    }, fadeDuration * step);
+
+    window.addEventListener('beforeunload', () => fadeOutAudio());
+
+    function fadeOutAudio() {
+      let fadeOut = setInterval(() => {
+        if (bgAudio.volume > 0.01) {
+          bgAudio.volume -= 0.01;
+        } else {
+          clearInterval(fadeOut);
+          bgAudio.pause();
+        }
+      }, 100);
+    }
+
+    const letter = `My sweetest Rotlu Baby,\n\nFrom the moment i first thought of you, the world felt softer and brighter. You are my quiet sunrise and my cozy midnight — the smile that makes everything better.\n\nEvery little thing you do, every silly laugh, every tiny glance, ties my heart to yours. I don't have a fancy way to say it except this: i love you more than i knew love could be.\n\nYours forever,\nRotlu ❤️`;
+
+    const typedEl = document.getElementById('typed');
+    const openBtn = document.getElementById('openBtn');
+    const replayBtn = document.getElementById('replayBtn');
+
+    let typing = false;
+    let index = 0;
+    let timer = null;
+
+    function startTyping(){
+      if(typing) return;
+      typing = true;
+      typedEl.innerHTML = '';
+      index = 0;
+      document.getElementById('letter').classList.remove('hidden');
+      createHeartsBurst();
+      typeNext();
+    }
+
+    function typeNext(){
+      if(index <= letter.length){
+        const portion = letter.slice(0, index);
+        typedEl.innerHTML = portion.replace(/\n/g, '<br>') + '<span class="cursor"></span>';
+        index++;
+        const delay = 26 + Math.random()*35;
+        timer = setTimeout(typeNext, delay);
+      } else {
+        typing = false;
+        typedEl.innerHTML = letter.replace(/\n/g, '<br>');
+        launchConfettiHearts();
+        fadeOutAudio();
+      }
+    }
+
+    openBtn.addEventListener('click', startTyping);
+    replayBtn.addEventListener('click', ()=>{
+      clearTimeout(timer);
+      typing = false; index = 0; typedEl.innerHTML=''; startTyping();
+    });
+
+    const heartsContainer = document.getElementById('hearts');
+    function makeHeart(){
+      const h = document.createElement('div');
+      h.className='heart';
+      const size = 18 + Math.random()*28;
+      const left = Math.random()*100;
+      h.style.left = left + '%';
+      h.style.bottom = '-10px';
+      h.style.width = size+'px'; h.style.height = size+'px';
+      h.style.opacity = 0.85*Math.random()+0.15;
+      h.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.5-4.35-9.6-7.2C-0.4 9.6 4 5 7.2 6.6 9.3 7.6 11 10 12 11.6c1-1.6 2.7-4 4.8-5.0C20 5 24.4 9.6 21.6 13.8 19.5 16.85 12 21 12 21z" fill="#ff9cc9"/></svg>`;
+      heartsContainer.appendChild(h);
+
+      const duration = 7000 + Math.random()*4000;
+      const to = -300 - Math.random()*120;
+      h.animate([{transform:`translateY(0) scale(1)`, opacity:1},{transform:`translateY(${to}px) scale(0.8)`, opacity:0}],{duration:duration, easing:'ease-in-out'});
+      setTimeout(()=>{ h.remove(); }, duration+50);
+    }
+
+    // Continuous floating hearts even before opening letter
+    setInterval(()=>{ if(Math.random()>0.3) makeHeart(); }, 900);
+
+    function createHeartsBurst(){
+      for(let i=0;i<14;i++) setTimeout(makeHeart, i*80);
+    }
+
+    const confetti = document.getElementById('confetti');
+    function launchConfettiHearts(){
+      for(let i=0;i<30;i++){
+        const el = document.createElement('div');
+        el.style.position='absolute';
+        el.style.left = (20 + Math.random()*60) + '%';
+        el.style.top = (30 + Math.random()*40) + '%';
+        el.style.pointerEvents='none';
+        el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.35-9.6-7.2C-0.4 9.6 4 5 7.2 6.6 9.3 7.6 11 10 12 11.6c1-1.6 2.7-4 4.8-5.0C20 5 24.4 9.6 21.6 13.8 19.5 16.85 12 21 12 21z" fill="#ff6fa3"/></svg>`;
+        confetti.appendChild(el);
+        const dx = (Math.random()*160 - 80);
+        const dy = -120 - Math.random()*40;
+        el.animate([{transform:'translate(0px,0px) scale(1)', opacity:1},{transform:`translate(${dx}px, ${dy}px) scale(0.8)`, opacity:0}],{duration:1200+Math.random()*600, easing:'cubic-bezier(.2,.8,.2,1)'});
+        setTimeout(()=>el.remove(), 1800);
+      }
+    }
+
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Enter') startTyping(); });
+
+  </script>
+</body>
+</html>
